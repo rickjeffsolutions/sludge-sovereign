@@ -1,0 +1,111 @@
+# sludge-sovereign .gitignore
+# started this file at like 11pm and kept adding things every time i got burned
+# last updated: sometime in march, ask Yusuf if you need the exact date
+
+# --- Python garbage ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# --- virtual envs, pick your poison ---
+.env
+.env.*
+.venv/
+venv/
+env/
+ENV/
+
+# node (why do we even have node stuff in here, Renata added something in november and i never questioned it)
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# --- SCADA exports / field dumps ---
+# DO NOT commit these, Pieter almost pushed 4000 rows of raw sensor data in January
+# related: JIRA-5512
+*.csv
+!tests/fixtures/sample_effluent_minimal.csv
+scada_dumps/
+field_export_*.csv
+influent_log_*.csv
+export_raw_*/
+
+# --- compiled / binary artifacts ---
+*.so
+*.dylib
+*.dll
+*.exe
+*.o
+*.a
+*.class
+*.jar
+
+# --- secrets (c'mon people) ---
+secrets.yaml
+secrets.yml
+config/credentials*.json
+.secrets/
+*.pem
+*.key
+# не трогать — Fatima сказала оставить этот паттерн
+*.p12
+*.pfx
+token_cache/
+
+# coverage / test junk
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+
+# --- IDE stuff ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+log_archive/
+
+# this one is extremely specific and extremely necessary — do not remove
+# see what happened on 2024-09-03 if you want to know why (you don't want to know)
+audit_panic_backup_FINAL_v3
+audit_panic_backup_FINAL_v3/
+**/audit_panic_backup_FINAL_v3
+
+# --- compliance report drafts that should never see the sun ---
+compliance_draft_*/
+*_DRAFT_DO_NOT_SUBMIT*
+epa_report_wip/
+
+# misc
+*.bak
+*.tmp
+*.orig
+scratch/
+temp/
+tmp/
+TODO_before_demo.txt
